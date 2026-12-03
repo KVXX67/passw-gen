@@ -7,7 +7,7 @@ import core
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INDEX = PROJECT_ROOT / "static" / "index.html"
 STYLESHEET = INDEX.parent / "css/style.css"
-BACKGROUND_VIDEO = INDEX.parent / "media/background.mp4"
+BACKGROUND_VIDEO = PROJECT_ROOT / "assets/bg.mp4"
 SCRIPT = INDEX.parent / "js/script.js"
 
 class Handler(BaseHTTPRequestHandler):
@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/javascript; charset=utf-8")
             self.end_headers(); self.wfile.write(body)
-        elif self.path == "/media/background.mp4":
+        elif self.path == "/assets/bg.mp4":
             body = BACKGROUND_VIDEO.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "video/mp4")
