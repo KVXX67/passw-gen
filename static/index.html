@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Le Clapier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="/media/background.mp4" type="video/mp4">
+    </video>
+    <div class="background-overlay" aria-hidden="true"></div>
+    <div class="page-content">
+        <header>
+            <div class="hin">
+                <nav aria-label="Sections">
+                    <a href="#c-save">Enregistrer</a>
+                    <a href="#c-gen">Générateur</a>
+                </nav>
+                <a class="brand" href="#" aria-label="Le clapier, accueil"><svg class="logo" viewBox="0 0 64 64"
+                        aria-hidden="true">
+                        <defs>
+                            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#ffffff" />
+                                <stop offset="1" stop-color="#f3e8ec" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 27C12 18 13 5 19 4c7-1 9 12 8 22Z" fill="url(#lg)" />
+                        <path d="M46 27c6-9 5-22-1-23-7-1-9 12-8 22Z" fill="url(#lg)" />
+                        <path d="M20 24c-3-7-3-13 0-15 3 2 4 8 3 14Z" fill="#f5dce3" />
+                        <path d="M44 24c3-7 3-13 0-15-3 2-4 8-3 14Z" fill="#f5dce3" />
+                        <circle cx="32" cy="34" r="21" fill="url(#lg)" />
+                        <path d="M32 20c-9 0-14 6-14 14 0 9 6 15 14 15s14-6 14-15c0-8-5-14-14-14z" fill="#ffffff" />
+                        <ellipse class="eye" cx="25.5" cy="29" rx="3" ry="3.6" fill="#0b1020" />
+                        <ellipse class="eye" cx="38.5" cy="29" rx="3" ry="3.6" fill="#0b1020" />
+                        <circle cx="26.5" cy="28" r="1" fill="#fff" />
+                        <circle cx="39.5" cy="28" r="1" fill="#fff" />
+                        <ellipse cx="32" cy="38" rx="7" ry="5" fill="#e8b897" />
+                        <circle cx="30" cy="37" r="1" fill="#0b1020" />
+                        <circle cx="34" cy="37" r="1" fill="#0b1020" />
+                        <path d="M28 41q4 3 8 0" stroke="#0b1020" stroke-width="1.6" fill="none"
+                            stroke-linecap="round" />
+                    </svg><span>Le Clapier</span></a>
+                <nav class="r" aria-label="Plus">
+                    <a href="#c-list">Comptes</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="hero">
+                <span class="eyebrow">Le clapier · projet pédagogique</span>
+                <h1>Vos mots de passe, <em>bien gardés.</em></h1>
+                <p>
+                    Vérifiez la solidité de vos mots de passe, générez-en de nouveaux et notez vos comptes.
+                    Les mots de passe sont hachés avant leur conservation dans le fichier JSON.
+                </p>
+                <a class="cta" href="#coffre">
+                    Découvrir le Clapier <span aria-hidden="true">↓</span>
+                </a>
+                <div class="stats">
+                    <div class="stat">
+                        <strong id="nb">0</strong>
+                        comptes
+                    </div>
+                    <div class="stat">
+                        <strong>JSON</strong>
+                        stockage
+                    </div>
+                    <div class="stat">
+                        <strong>12+</strong>
+                        caractères
+                    </div>
+                </div>
+            </section>
+            <div class="sec-t" id="coffre">
+                <h2>Le Clapier</h2>
+                <span>Trois outils</span>
+            </div>
+            <div class="layout">
+                <section class="card" id="c-save">
+                    <h3>Enregistrer un mot de passe</h3>
+                    <p class="lead">Indiquez le compte et un mot de passe qui respecte toutes les règles.</p>
+                    <label for="compte">Compte ou service</label>
+                    <input id="compte" type="text" placeholder="ex. Messagerie">
+                    <label for="mdp">Mot de passe</label>
+                    <input id="mdp" type="password" autocomplete="new-password">
+                    <div class="meter" aria-hidden="true">
+                        <div id="bar"></div>
+                    </div>
+                    <div class="row" style="margin-top:6px"><label class="mut" style="margin:10px 0 0"><input
+                                type="checkbox" id="voir"> Afficher</label></div>
+                    <ul class="crit" id="crit" aria-live="polite"></ul>
+                    <button id="save">Enregistrer</button>
+                    <div class="msg" id="smsg" role="status"></div>
+                </section>
+                <section class="card" id="c-gen">
+                    <h3>Générateur</h3>
+                    <p class="lead">Choisissez la longueur et les types de caractères.</p>
+                    <label for="len">Longueur : <span id="lenv">16</span></label><input id="len" type="range" min="12"
+                        max="128" value="16" style="width:100%">
+                    <div class="row">
+                        <label class="mut"><input type="checkbox" id="maj" checked> Majuscules</label>
+                        <label class="mut"><input type="checkbox" id="min" checked> Minuscules</label>
+                        <label class="mut"><input type="checkbox" id="chi" checked> Chiffres</label>
+                        <label class="mut"><input type="checkbox" id="spe" checked> Spéciaux</label>
+                    </div>
+                    <div class="out" id="gen" aria-live="polite"></div>
+                    <div class="row"><button id="genb">Générer</button><button class="sec"
+                            id="copy">Copier</button><button class="sec" id="use">Utiliser ci-dessus</button></div>
+                    <div class="msg" id="gmsg" role="status"></div>
+                </section>
+                <section class="card wide" id="c-list">
+                    <h3>Comptes enregistrés</h3>
+                    <p class="mut">Les mots de passe sont hachés dans le fichier JSON et ne peuvent pas être affichés ni retrouvés.</p>
+                    <ul class="list" id="list"></ul>
+                </section>
+            </div>
+        </main>
+        <footer>Le clapier · projet pédagogique · mots de passe hachés dans le fichier JSON</footer>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
